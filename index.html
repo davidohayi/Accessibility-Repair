@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Edwin">
+    <meta name="description" content="A simple HTML page to demonstrate accessibility repair">
+    <title>Accessibility Repair</title>
+</head>
+<body>
+    <main>
+        <h1>Accessibility Repair</h1>
+        <p>This page demonstrates accessibility repair techniques.</p>
+
+        <section>
+            <h2>Fix 1: Login button</h2>
+            
+            <h3>Broken Code</h3>
+            <pre><code>&lt;div onclick="login()"&gt;Login&lt;/div&gt;</code></pre>
+            <h3>Fixed Code</h3>
+            <button type="button">Login</button>
+ 
+            <h3>Why it is better</h3>
+            <p>A div is just a box and keyboard users can't press it but a button can be pressed with either the enter or the space bar which tells it's a button.</p>
+        </section>
+
+        <section>
+            <h2>Fix 2: About Us</h2>
+
+            <h3>Broken Code</h3>
+            <pre><code>&lt;div class="heading"&gt;About Us&lt;/div&gt;</code></pre>
+            <h3>Fixed Code</h3>
+            <pre><code>&lt;h2&gt;About Us&lt;/h2&gt;</code></pre>
+            <h3>Why it is better</h3>
+            <p>A screen reader user can jump from heading to heading to scan the page, and with a div they'd skip right past About Us.</p>
+        </section>
+
+        <section>
+            <h2>Fix 3: Team image</h2>
+            <h3>Broken code</h3>
+            <pre><code>&lt;img src="team.jpg"&gt;</code></pre>
+            <h3>Repaired code</h3>
+            <img src="dAVEEEE.jpg" alt="Portrait of David" width="300">
+            <h3>Why it is better</h3>
+            <p>Alt text tells screen reader users what the picture shows, and it appears in place of the image if it fails to load, whereas without it a screen reader might just read out the file name.</p>
+        </section>
+
+        <section>
+            <h2>Fix 4: Name field</h2>
+            <h3>Broken code</h3>
+            <pre><code>&lt;div&gt;Name&lt;input type="text"&gt;&lt;/div&gt;</code></pre>
+            <h3>Repaired code</h3>
+            <form>
+               <label for="name">Name</label>
+               <input type="text" id="name" name="name">
+            </form>
+           <h3>Why it is better</h3>
+           <p>A label is tied to its input, so a screen reader announces 'Name' when the user lands in the box. Clicking the label also puts the cursor in the field, which helps people with small touch targets. In the broken version, the word Name was just loose text with no link to the input</p>
+        </section>
+
+        <section>
+            <h2>Fix 5: Link text</h2>
+            <h3>Broken code</h3>
+            <pre><code>&lt;a href="/services"&gt;Click here&lt;/a&gt;</code></pre>
+            <h3>Repaired code</h3>
+            <a href="services.html">View our services</a>
+            <h3>Why it is better</h3>
+            <p>Screen reader users often pull up a list of all the links on a page, and a list full of 'Click here' tells them nothing. 'View our services' says where the link goes, and it helps everyone who skims the page.</p>
+        </section>
+
+        <section>
+            <h2>Reflection: lessons learned</h2>
+            <ol>
+                <li>A div can look like a button or a heading, but it has no built-in meaning or keyboard behaviour, so native elements like button, h2 and label work better for everyone.</li>
+                <li>Small details like alt text, labels and meaningful link text are what screen reader users rely on to understand and move around a page</li>
+                <li>The W3C Nu checker catches mistakes the browser quietly forgives, so I should validate my HTML instead of trusting how the page looks.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>MDN Accessibility Exercises</h2>
+
+            <h3>Task 1: Information panel</h3>
+            <p><strong>Fixed code:</strong></p>
+            <section>
+                <h4>Need help?</h4>
+                <p>If you have any problem with our product, our support center can offer you all the help you need. Whether you want:</p>
+                <ul>
+                    <li>advice in choosing a new product</li>
+                    <li>tech support on an existing product</li>
+                    <li>refund or cancellation assistance</li>
+                </ul>
+
+                <h5>Contact us</h5>
+                <p>Our help center contains live chat, email address and phone numbers.</p>
+                <a href="contact.html">Find contact details</a>
+
+                <h5>Find out answers</h5>
+                <p>Our forum contains a large knowledge base of searchable, previously asked questions, and you can always ask a new question if you can't find the answer you are looking for.</p>
+                <a href="forum.html">Access forum</a>
+            </section>
+            <h4>Why it is better</h4>
+            <p>Real headings and a list give the panel a structure that screen readers can announce and jump through. The two actions take you to another page, so they are links, not buttons.</p>
+
+            <h3>Task 2: Personal information form</h3>
+            <p><strong>Fixed code:</strong></p>
+            <form>
+                <fieldset>
+                    <legend>Personal data</legend>
+                    <ul>
+                        <li>
+                            <label for="full-name">Name</label>
+                            <input type="text" name="name" id="full-name">
+                        </li>
+                        <li>
+                            <label for="age">Age</label>
+                            <input type="number" name="age" id="age">
+                        </li>
+                        <li>
+                            <label for="email">Email address</label>
+                            <input type="email" name="email" id="email">
+                        </li>
+                    </ul>
+                </fieldset>
+            </form>
+            <h4>Why it is better</h4>
+            <p>Each label is tied to its input, so a screen reader announces what each field is for. The fieldset and legend group the three fields as one set of personal information.</p>
+
+            <h3>Task 3: Links</h3>
+            <p><strong>Fixed code:</strong></p>
+            <p>
+                Useful pages:
+                <a href="https://developer.mozilla.org/">MDN Web Docs homepage</a>,
+                <a href="https://www.w3.org/">W3C website</a>,
+                <a href="resources/html-structure.pdf">HTML structure guide (PDF, 8 MB)</a> and
+                <a href="resources/assessment.docx">Assessment form (Word document)</a>.
+            </p>
+            <h4>Why it is better</h4>
+            <p>Each link says where it goes, so it makes sense in a list of links. Naming the PDF's type and size warns people before they download it, and "Word document" tells them they need an app that can open it.</p>
+        </section>
+
+        <header>
+            <img
+                src="https://mdn.github.io/shared-assets/images/examples/star-pink_32x32.png"
+                alt="" 
+            >
+            <h1>Groovy images</h1>
+        </header>
+        <section>
+            <h2>Task 4: Hot Air Balloon Image</h2>
+            <img
+                src="https://mdn.github.io/shared-assets/images/examples/ballon-portrait.jpg"
+                alt="a hot air balloon covered in a blue and while checked pattern"
+            >
+            <img
+                src="https://mdn.github.io/shared-assets/images/examples/grapefruit-slice.jpg"
+                alt="A cross-section of the middle of a pink grapefruit" 
+            >
+        </section>
+    </main>
+</body>
+</html>
